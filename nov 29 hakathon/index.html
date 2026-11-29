@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerCraft AI - AI-Powered Student Career Platform</title>
+    <!-- Google Font for Clean Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="brand-logo" onclick="navigateTo('home')">
+                <span class="logo-icon">🚀</span>
+                <span class="logo-text">CareerCraft <span class="logo-badge">AI</span></span>
+            </div>
+            
+            <div class="user-pill" id="userPill" style="display: none;">
+                <span class="user-avatar">🎓</span>
+                <span id="navUserName">Student</span>
+                <button class="btn-text-sm" onclick="resetAllData()" title="Reset Profile & Data">Reset</button>
+            </div>
+        </div>
+
+        <!-- Step Indicator (Profile > Guidance > Quiz > Gap Analysis > Roadmap > Projects > Tracker) -->
+        <nav class="step-nav" id="stepNav" aria-label="Step progress">
+            <div class="step-item active" data-step="home" onclick="handleStepClick('home')">
+                <div class="step-circle">1</div>
+                <div class="step-label">Home</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="form" onclick="handleStepClick('form')">
+                <div class="step-circle">2</div>
+                <div class="step-label">Profile</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="guidance" onclick="handleStepClick('guidance')">
+                <div class="step-circle">3</div>
+                <div class="step-label">Guidance</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="quiz" onclick="handleStepClick('quiz')">
+                <div class="step-circle">4</div>
+                <div class="step-label">Quiz</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="gap" onclick="handleStepClick('gap')">
+                <div class="step-circle">5</div>
+                <div class="step-label">Gap Analysis</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="roadmap" onclick="handleStepClick('roadmap')">
+                <div class="step-circle">6</div>
+                <div class="step-label">Roadmap</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="projects" onclick="handleStepClick('projects')">
+                <div class="step-circle">7</div>
+                <div class="step-label">Projects</div>
+            </div>
+            <div class="step-line"></div>
+            <div class="step-item" data-step="tracker" onclick="handleStepClick('tracker')">
+                <div class="step-circle">8</div>
+                <div class="step-label">Tracker</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <!-- ================= PAGE 1: HOME PAGE ================= -->
+        <section id="view-home" class="view-section active">
+            <div class="hero-card">
+                <div class="hero-badge">✨ Free AI Career Advisor for Engineering Freshers</div>
+                <h1 class="hero-title">Launch Your Dream Tech Career With Confidence</h1>
+                <p class="hero-subtitle">
+                    Designed specifically for first-year engineering students. Assess your coding skills, discover matching career pathways, identify skill gaps, and follow a custom learning roadmap with free resources.
+                </p>
+
+                <div class="hero-features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Smart Career Matching</h3>
+                        <p>Discover whether Web Development, AI/ML, Data Science, or Cybersecurity fits your interests.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Interactive Skill Quiz</h3>
+                        <p>Short 5-question quizzes per language to grade you as Beginner, Intermediate, or Advanced.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Visual Gap Analysis</h3>
+                        <p>See your green strong skills, yellow weak skills, and red missing skills with career readiness %.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🗺️</div>
+                        <h3>Phase-by-Phase Roadmap</h3>
+                        <p>Step-by-step topics, curated YouTube & freeCodeCamp links, and beginner project suggestions.</p>
+                    </div>
+                </div>
+
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg pulse" onclick="navigateTo('form')">
+                        <span>Get Started — Build Your Profile</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                    <button class="btn btn-secondary btn-lg" onclick="loadDemoData()">
+                        <span>Load Sample Student Demo</span>
+                    </button>
+                </div>
+
+                <div class="tech-stack-indicator">
+                    <span>Pure Beginner-Friendly Tech:</span>
+                    <span class="tech-tag">HTML5</span>
+                    <span class="tech-tag">CSS3</span>
+                    <span class="tech-tag">JavaScript (ES6)</span>
+                    <span class="tech-tag">LocalStorage</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 2: STUDENT DETAILS FORM ================= -->
+        <section id="view-form" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 1 of 6</span>
+                    <h2>Student Details & Career Goals</h2>
+                    <p>Tell us about your background, the programming languages you know, and what tech career excites you most.</p>
+                </div>
+
+                <form id="studentProfileForm" onsubmit="handleProfileSubmit(event)">
+                    <!-- Name & Qualification Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName" class="form-label">
+                                Student Name <span class="required">*</span>
+                            </label>
+                            <input type="text" id="studentName" class="form-control" placeholder="e.g. Rahul Sharma or Priya Patel" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="educationQual" class="form-label">
+                                Educational Qualification <span class="required">*</span>
+                            </label>
+                            <select id="educationQual" class="form-control" required>
+                                <option value="" disabled selected>Select your current year / degree</option>
+                                <option value="1st Year B.Tech / B.E.">1st Year B.Tech / B.E. (Fresher)</option>
+                                <option value="2nd Year B.Tech / B.E.">2nd Year B.Tech / B.E.</option>
+                                <option value="3rd Year B.Tech / B.E.">3rd Year B.Tech / B.E.</option>
+                                <option value="4th Year B.Tech / B.E.">4th Year B.Tech / B.E.</option>
+                                <option value="BCA / MCA">BCA / MCA</option>
+                                <option value="Diploma in Engineering">Diploma in Engineering</option>
+                                <option value="High School / Self Learner">High School / Self-Taught Learner</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Skills Checkboxes -->
+                    <div class="form-group mt-3">
+                        <label class="form-label">
+                            Skills You Know / Studied <span class="required">*</span>
+                            <span class="label-hint">(Select languages you have written at least simple code in)</span>
+                        </label>
+                        <div class="checkbox-grid" id="skillsCheckboxGroup">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="C">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">⚡</span>
+                                    <span class="checkbox-text">C</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="C++">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">⚙️</span>
+                                    <span class="checkbox-text">C++</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="Java">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">☕</span>
+                                    <span class="checkbox-text">Java</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="Python">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🐍</span>
+                                    <span class="checkbox-text">Python</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="JavaScript">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">💛</span>
+                                    <span class="checkbox-text">JavaScript</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="HTML">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🌐</span>
+                                    <span class="checkbox-text">HTML</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="CSS">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🎨</span>
+                                    <span class="checkbox-text">CSS</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="skills" value="SQL">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🗄️</span>
+                                    <span class="checkbox-text">SQL</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Interests Checkboxes -->
+                    <div class="form-group mt-3">
+                        <label class="form-label">
+                            Your Tech Interests <span class="required">*</span>
+                            <span class="label-hint">(Select areas that spark your curiosity)</span>
+                        </label>
+                        <div class="checkbox-grid" id="interestsCheckboxGroup">
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="Web Development">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">💻</span>
+                                    <span class="checkbox-text">Web Development</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="AI/ML">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🤖</span>
+                                    <span class="checkbox-text">AI / Machine Learning</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="Data Science">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">📈</span>
+                                    <span class="checkbox-text">Data Science & Analytics</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="Cybersecurity">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">🛡️</span>
+                                    <span class="checkbox-text">Cybersecurity</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="Cloud">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">☁️</span>
+                                    <span class="checkbox-text">Cloud Computing</span>
+                                </div>
+                            </label>
+                            <label class="checkbox-card">
+                                <input type="checkbox" name="interests" value="Mobile Apps">
+                                <div class="checkbox-content">
+                                    <span class="checkbox-icon">📱</span>
+                                    <span class="checkbox-text">Mobile Apps (Android)</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Career Goal Dropdown -->
+                    <div class="form-group mt-3">
+                        <label for="careerGoal" class="form-label">
+                            Target Career Goal <span class="required">*</span>
+                        </label>
+                        <select id="careerGoal" class="form-control" required>
+                            <option value="" disabled selected>Select the role you aspire to achieve</option>
+                            <option value="Web Developer">Web Developer (Frontend & Full-Stack)</option>
+                            <option value="Data Scientist">Data Scientist (Data Analysis & Statistics)</option>
+                            <option value="ML Engineer">Machine Learning Engineer (AI & Algorithms)</option>
+                            <option value="Cybersecurity Analyst">Cybersecurity Analyst (Security & Networks)</option>
+                            <option value="Software Developer">Software Developer (Core Systems & DSA)</option>
+                            <option value="Android Developer">Android Developer (Mobile Engineering)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions mt-4">
+                        <button type="button" class="btn btn-secondary" onclick="navigateTo('home')">Back</button>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <span>Analyze Profile & Get Guidance</span>
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 3: CAREER GUIDANCE ================= -->
+        <section id="view-guidance" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 2 of 6</span>
+                    <h2>Personalized Career Guidance</h2>
+                    <p>Our recommendation engine analyzed your chosen skills, interests, and career ambition.</p>
+                </div>
+
+                <div class="guidance-banner" id="guidanceBanner">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+                <div class="guidance-grid">
+                    <div class="guidance-main-card" id="guidanceMainCard">
+                        <!-- Primary Career Details Injected by JS -->
+                    </div>
+
+                    <div class="guidance-alt-box">
+                        <h3>Alternative Top Paths For You</h3>
+                        <p class="text-muted">Based on your interests, here are other high-growth careers you can explore:</p>
+                        <div class="alt-careers-list" id="altCareersList">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button class="btn btn-secondary" onclick="navigateTo('form')">Edit Profile</button>
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('quiz')">
+                        <span>Take Skills Quiz</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 4: SKILL QUIZ ================= -->
+        <section id="view-quiz" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 3 of 6</span>
+                    <h2>Skill Assessment Quiz</h2>
+                    <p>Answer 5 multiple-choice questions for each skill you selected. This will calculate whether you are a Beginner, Intermediate, or Advanced coder.</p>
+                </div>
+
+                <div class="quiz-tabs" id="quizTabs">
+                    <!-- Skill tab buttons injected dynamically -->
+                </div>
+
+                <div class="quiz-container" id="quizContainer">
+                    <!-- Active quiz questions injected dynamically -->
+                </div>
+
+                <div class="quiz-summary-banner" id="quizSummaryBanner" style="display: none;">
+                    <h3>All Quizzes Completed! 🎉</h3>
+                    <p>Your scores and proficiency levels have been recorded.</p>
+                    <div class="quiz-score-chips" id="quizScoreChips"></div>
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button class="btn btn-secondary" onclick="navigateTo('guidance')">Back to Guidance</button>
+                    <button class="btn btn-primary btn-lg" id="btnFinishQuiz" onclick="submitQuizAndAnalyze()">
+                        <span>View Skill Gap Analysis</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 5: SKILL GAP ANALYSIS ================= -->
+        <section id="view-gap" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 4 of 6</span>
+                    <h2>Skill Gap Analysis & Career Readiness</h2>
+                    <p>Comparing your quiz proficiency against the industry expectations for your chosen role: <strong id="gapCareerTitle" class="highlight-text">Web Developer</strong>.</p>
+                </div>
+
+                <!-- Career Readiness Card -->
+                <div class="readiness-card">
+                    <div class="readiness-info">
+                        <h3>Career Readiness Score</h3>
+                        <p class="readiness-desc">Your overall readiness percentage calculated from demonstrated skills & quiz mastery.</p>
+                        <div class="readiness-badge" id="readinessStatusBadge">Calculating...</div>
+                    </div>
+                    <div class="readiness-gauge-box">
+                        <div class="readiness-circle">
+                            <span class="readiness-number" id="readinessScoreVal">0%</span>
+                            <span class="readiness-sub">Ready</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar-fill" id="readinessBarFill" style="width: 0%;"></div>
+                </div>
+
+                <!-- Skill Categories Grid (Strong, Weak, Missing) -->
+                <div class="gap-categories-grid">
+                    <!-- Strong Skills (Green) -->
+                    <div class="gap-category-card green-border">
+                        <div class="gap-category-header text-green">
+                            <span class="gap-icon">✅</span>
+                            <div>
+                                <h4>Strong Skills</h4>
+                                <span class="gap-badge badge-green" id="countStrong">0 Skills</span>
+                            </div>
+                        </div>
+                        <p class="category-note">Quiz Score ≥ 80% (Advanced). You are on track with these!</p>
+                        <div class="skill-chips-list" id="listStrongSkills">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Weak Skills (Yellow) -->
+                    <div class="gap-category-card yellow-border">
+                        <div class="gap-category-header text-yellow">
+                            <span class="gap-icon">⚠️</span>
+                            <div>
+                                <h4>Weak / Needs Practice</h4>
+                                <span class="gap-badge badge-yellow" id="countWeak">0 Skills</span>
+                            </div>
+                        </div>
+                        <p class="category-note">Quiz Score 40% - 79% (Intermediate). Needs revision & practice.</p>
+                        <div class="skill-chips-list" id="listWeakSkills">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Missing Skills (Red) -->
+                    <div class="gap-category-card red-border">
+                        <div class="gap-category-header text-red">
+                            <span class="gap-icon">❌</span>
+                            <div>
+                                <h4>Missing Skills</h4>
+                                <span class="gap-badge badge-red" id="countMissing">0 Skills</span>
+                            </div>
+                        </div>
+                        <p class="category-note">Required for your goal but unselected or Beginner level (< 40%).</p>
+                        <div class="skill-chips-list" id="listMissingSkills">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button class="btn btn-secondary" onclick="navigateTo('quiz')">Retake Quiz</button>
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('roadmap')">
+                        <span>Generate Step-by-Step Roadmap</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 6: LEARNING ROADMAP ================= -->
+        <section id="view-roadmap" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 5 of 6</span>
+                    <h2>Custom Phased Learning Roadmap</h2>
+                    <p>Focused directly on closing your skill gaps. Follow these phases to become job-ready for <strong id="roadmapCareerTitle" class="highlight-text">Your Career</strong>.</p>
+                </div>
+
+                <div class="roadmap-timeline" id="roadmapTimeline">
+                    <!-- Phases injected dynamically by JS -->
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button class="btn btn-secondary" onclick="navigateTo('gap')">Back to Gap Analysis</button>
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('projects')">
+                        <span>View Beginner Projects</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 7: PROJECT SUGGESTIONS ================= -->
+        <section id="view-projects" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Step 6 of 6</span>
+                    <h2>Hand-Picked Beginner Projects</h2>
+                    <p>Theory is not enough! Build these 4-5 portfolio projects to showcase to campus interviewers.</p>
+                </div>
+
+                <div class="projects-grid" id="projectsGrid">
+                    <!-- Project cards injected dynamically by JS -->
+                </div>
+
+                <div class="form-actions mt-4">
+                    <button class="btn btn-secondary" onclick="navigateTo('roadmap')">Back to Roadmap</button>
+                    <button class="btn btn-primary btn-lg" onclick="navigateTo('tracker')">
+                        <span>Open Progress Tracker</span>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PAGE 8: PROGRESS TRACKER ================= -->
+        <section id="view-tracker" class="view-section">
+            <div class="section-card">
+                <div class="section-header">
+                    <span class="step-tag">Ongoing Dashboard</span>
+                    <h2>Interactive Learning Progress Tracker</h2>
+                    <p>Mark each topic as you learn it. Your completed progress is automatically saved in your browser storage.</p>
+                </div>
+
+                <div class="tracker-dashboard-card">
+                    <div class="tracker-stats">
+                        <div class="tracker-stat-item">
+                            <span class="stat-number" id="trackerCompletedCount">0</span>
+                            <span class="stat-title">Topics Mastered</span>
+                        </div>
+                        <div class="tracker-stat-item">
+                            <span class="stat-number" id="trackerTotalCount">0</span>
+                            <span class="stat-title">Total Syllabus Topics</span>
+                        </div>
+                        <div class="tracker-stat-item">
+                            <span class="stat-number" id="trackerPercentVal">0%</span>
+                            <span class="stat-title">Roadmap Finished</span>
+                        </div>
+                    </div>
+
+                    <div class="tracker-progress-bar-container">
+                        <div class="tracker-bar-fill" id="trackerBarFill" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="tracker-checklist-wrapper" id="trackerChecklistWrapper">
+                    <!-- Checkboxes grouped by phase/skill injected dynamically -->
+                </div>
+
+                <div class="tracker-actions">
+                    <button class="btn btn-secondary" onclick="resetTrackerProgress()">Reset Checkmarks</button>
+                    <button class="btn btn-primary" onclick="exportStudentReport()">
+                        <span>Download Career Report (JSON)</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="navigateTo('home')">Return to Home</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Global Toast / Notification Container -->
+    <div id="toast" class="toast">Profile Saved!</div>
+
+    <!-- Script imports -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

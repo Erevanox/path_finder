@@ -1,5 +1,5 @@
 # 🚀 CareerCraft AI - AI-Powered Career Development Platform
-
+https://github.com/user-attachments/assets/99a9dfe7-b05f-42c5-8f3c-30bff985a5cf
 > A beginner-friendly, clean, and modern web application built using **pure HTML, CSS, and JavaScript** (No backend, no database). Designed specifically for first-year engineering students exploring tech careers!
 
 ---
